@@ -9,7 +9,9 @@ export function renderBoard() {
     const cols = rows[rowIndex].children
 
     for (let colIndex = 0; colIndex < board.columns; colIndex++) {
-      function isCellActive() {
+      const settledBlockColor = game.settledBlocks[rowIndex][colIndex]
+
+      function isCellInCurrentPiece() {
         if (!game.currentPiece) return false
         if (rowIndex < game.activeRowIndex) return false
 
@@ -17,8 +19,9 @@ export function renderBoard() {
         return pieceRow?.[colIndex - game.activeColIndex]
       }
 
-      if (isCellActive()) {
-        cols[colIndex].setAttribute('style', `background:${game.activeColor}`)
+      if (settledBlockColor || isCellInCurrentPiece()) {
+        const color = settledBlockColor ?? game.activeColor;
+        cols[colIndex].setAttribute('style', `background:${color}`)
       }
     }
   }
